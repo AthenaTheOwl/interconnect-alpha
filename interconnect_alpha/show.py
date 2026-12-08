@@ -123,6 +123,18 @@ def _load_calibration(root: Path) -> dict[int, dict[str, float]]:
     }
 
 
+def load_auction_outcomes(root: Path) -> tuple[str | None, dict[int, dict]]:
+    """Allow an older offline snapshot to display its scenario without auction data."""
+    path = root / "data/pjm_bra_outcomes.json"
+    if not path.exists():
+        return None, {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data["reviewed_on"], {row["delivery_start_year"]: row for row in data["results"]}
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ValidationError("show", f"cannot read {path.name}: {exc}") from exc
+
+
 def score_project(
     mw: float,
     survival_prob: float,
@@ -230,6 +242,7 @@ def render(root: Path | None = None) -> str:
     survival = _load_survival(resolved)
     cohort = _load_cohort(resolved)
     fan = _load_fan(resolved)
+    reviewed, outcomes = load_auction_outcomes(resolved)
     calib = _load_calibration(resolved)
 
     horizon = 730
@@ -293,12 +306,19 @@ def render(root: Path | None = None) -> str:
         )
 
     lines.append("")
-    lines.append("capacity-price fan (RTO, $/MW-day):")
+    lines.append("illustrative capacity-price fan (RTO, $/MW-day, delivery start year):")
+    if reviewed:
+        lines.append(f"PJM Base Residual Auction outcomes checked through {reviewed} (UCAP).")
     for year in sorted(fan):
         pcts = fan[year]
+        actual = outcomes.get(year)
+        if actual:
+            comparison = f"PJM cleared ${actual['clearing_price']:.2f} ({actual['published_on']})"
+        else:
+            comparison = "no published result in snapshot"
         lines.append(
             f"  {year}: p10 ${pcts.get(10, 0):.0f}  p50 ${pcts.get(50, 0):.0f}  "
-            f"p90 ${pcts.get(90, 0):.0f}"
+            f"p90 ${pcts.get(90, 0):.0f}  | {comparison}"
         )
 
     c = calib.get(horizon)

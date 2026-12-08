@@ -25,10 +25,9 @@ already spent in the queue, and backtests the per-fuel forecast with a Brier sco
 against the naive base-rate baseline so the probabilities are computed rather than
 asserted. The backtest here is **in-sample**: the shipped
 cohort is a small synthetic fixture, so the same rows are used to fit and to score
-(see STATUS.md). It also prints a capacity-price fan, the $/MW-day band PJM
-clears at. That fan is a fixed scenario table: it is not yet conditioned on the
-survival output, so it does not move when the expected queue MW moves. The
-survival math is the point; the data adapter is small and offline by design.
+(see STATUS.md). Next to the fixed price scenarios it prints the results PJM has
+published for each delivery year. A change in expected queue MW does not move
+the scenario prices.
 
 ## try it
 
@@ -55,11 +54,12 @@ PJM-ALPHA-004  COMED  wind       150M        n/a flat tail    active
 no supported estimate: PJM-ALPHA-001 (2697d in queue), PJM-ALPHA-002 (2201d in queue), PJM-ALPHA-004 (1990d in queue).
 for each, the fuel's Kaplan-Meier curve holds no COD in the 730-day window to condition on (past the cohort's last COD, or on a flat stretch), or only CODs that exhaust the risk set.
 
-capacity-price fan (RTO, $/MW-day):
-  2027: p10 $190  p50 $244  p90 $315
-  2028: p10 $205  p50 $268  p90 $346
-  2029: p10 $210  p50 $274  p90 $358
-  2030: p10 $198  p50 $260  p90 $340
+illustrative capacity-price fan (RTO, $/MW-day, delivery start year):
+PJM Base Residual Auction outcomes checked through 2026-12-08 (UCAP).
+  2027: p10 $190  p50 $244  p90 $315  | PJM cleared $333.44 (2025-12-17)
+  2028: p10 $205  p50 $268  p90 $346  | PJM cleared $325.00 (2026-07-14)
+  2029: p10 $210  p50 $274  p90 $358  | no published result in snapshot
+  2030: p10 $198  p50 $260  p90 $340  | no published result in snapshot
 
 calibration (in-sample): 730-day Brier 0.141 beats naive 0.239 (-0.098) for the per-fuel curve from queue entry; forecasts are better than a base-rate guess.
 ```
@@ -84,6 +84,22 @@ fit would change. The survival and Brier numbers are recomputed by
 are fixed scenario values that the same script writes out.
 
 To check the artifacts are well-formed: `python -m interconnect_alpha validate`.
+
+## What PJM has measured
+
+PJM cleared the 2027/28 delivery year at $333.44 per MW-day of unforced capacity,
+above the scenario's $315 upper band. The next auction cleared at $325 for
+2028/29, inside its $205–346 band. Both results were public before the August
+scenario date. This comparison checks what price to use for a cleared year.
+It cannot test forecasting skill. [2027/28 auction](https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/) · [2028/29 auction](https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/)
+
+On November 10, PJM reported four projects accepted into its expedited study
+track. Three storage projects accounted for 2,160 MW of nameplate capacity
+(Little Blue, 500 MW; Wayne, 860 MW; Galion, 800 MW). The remaining 455 MW
+was an **uprate** to the existing Hunterstown gas plant. All four targeted
+mid-2029. Acceptance records a study milestone. Crediting those 2,615 MW as
+online would require evidence of commercial operation. The four synthetic rows
+in the example above are a different cohort. [PJM's November 10 project update](https://insidelines.pjm.com/pjm-accepts-first-expedited-interconnection-track-projects/)
 
 ## live demo
 

@@ -18,7 +18,7 @@
 ## Next feature queue
 
 - Replace the synthetic cohort with a public LBNL Queued Up ingest and relabel the Brier backtest as held-out once a real earlier fold exists.
-- Add RPM history ingest from checked public PJM auction-result files.
+- The CLI and demo read the published RTO auction outcomes for 2027/28 and 2028/29 from `data/pjm_bra_outcomes.json`. The original `pjm_rpm_history.parquet` belongs to the illustrative scenario. A longer observed history would need published outcomes for the earlier years and individual zones.
 - Stratify the Kaplan-Meier fit on more than fuel (zone, vintage) once the cohort is large enough to support it.
 - Add deterministic PNG rendering once the plotting dependency is installed in the project environment.
 

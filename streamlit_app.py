@@ -27,6 +27,7 @@ from interconnect_alpha.show import (  # noqa: E402
     _load_cohort,
     _load_fan,
     _load_survival,
+    load_auction_outcomes,
     rank_cohort,
     score_project,
     summarize,
@@ -178,20 +179,26 @@ if c:
         "a base-rate guess."
     )
 
-with st.expander("capacity-price fan (RTO, $/MW-day)"):
+with st.expander("Illustrative capacity-price fan and PJM auction outcomes (RTO, $/MW-day)"):
+    reviewed, outcomes = load_auction_outcomes(REPO)
+    if reviewed:
+        st.caption(f"Base Residual Auction results for unforced capacity, checked through {reviewed}.")
     st.dataframe(
         [
             {
-                "delivery year": year,
+                "delivery year": f"{year}/{year + 1}",
                 "p10": f"${fan[year].get(10, 0):.0f}",
                 "p50": f"${fan[year].get(50, 0):.0f}",
                 "p90": f"${fan[year].get(90, 0):.0f}",
+                "PJM cleared": f"${outcomes[year]['clearing_price']:.2f}" if year in outcomes else None,
             }
             for year in sorted(fan)
         ],
         use_container_width=True,
         hide_index=True,
     )
+    for year, row in outcomes.items():
+        st.markdown(f"[PJM {year}/{year + 1} results, {row['published_on']}]({row['source_url']})")
 
 # ---------------------------------------------------------------------------
 # interactive: score a project yourself.

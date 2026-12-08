@@ -1,0 +1,20 @@
+{
+  "reviewed_on": "2026-12-08",
+  "auction": "PJM Base Residual Auction",
+  "area": "RTO",
+  "unit": "USD per MW-day of unforced capacity",
+  "results": [
+    {
+      "delivery_start_year": 2027,
+      "published_on": "2025-12-17",
+      "clearing_price": 333.44,
+      "source_url": "https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/"
+    },
+    {
+      "delivery_start_year": 2028,
+      "published_on": "2026-07-14",
+      "clearing_price": 325.00,
+      "source_url": "https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/"
+    }
+  ]
+}

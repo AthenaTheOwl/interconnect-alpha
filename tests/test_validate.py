@@ -63,6 +63,9 @@ def test_show_command_prints_ranked_report(capsys):
     # Pin the 2027 fan prices from capacity_fan_chart_2027_2030.parquet so a
     # column swap (p10<->p90) or a shifted fixture fails here, not silently.
     assert "2027: p10 $190  p50 $244  p90 $315" in output
+    assert "p90 $315  | PJM cleared $333.44 (2025-12-17)" in output
+    assert "p90 $346  | PJM cleared $325.00 (2026-07-14)" in output
+    assert "p90 $358  | no published result in snapshot" in output
     # Pin the concrete computed calibration numbers and the edge sign for 730d.
     assert "Brier 0.141 beats naive 0.239 (-0.098)" in output
     # The backtest fits and scores the same rows; the line must say so, and it
