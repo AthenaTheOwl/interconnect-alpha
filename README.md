@@ -93,8 +93,9 @@ above the scenario's $315 upper band. The next auction cleared at $325 for
 scenario date. This comparison checks what price to use for a cleared year.
 It cannot test forecasting skill. [2027/28 auction](https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/) · [2028/29 auction](https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/)
 
-On November 10, PJM reported four projects accepted into its expedited study
-track. Three storage projects accounted for 2,160 MW of nameplate capacity
+PJM's Expedited Interconnection Track had accepted four projects by November 10.
+The fourth, Little Blue (500 MW), came on November 10 and the first three in
+October. Three storage projects accounted for 2,160 MW of nameplate capacity
 (Little Blue, 500 MW; Wayne, 860 MW; Galion, 800 MW). The remaining 455 MW
 was an **uprate** to the existing Hunterstown gas plant. All four targeted
 mid-2029. Acceptance records a study milestone. Crediting those 2,615 MW as
