@@ -1,7 +1,7 @@
 # DEC-ITA-001: Survival Estimator
 
 Status: accepted for v0.1; estimator implemented (previously the rows were
-hand-typed literals — see Implementation note).
+hand-typed literals, see Implementation note).
 
 ## Decision
 
@@ -25,7 +25,7 @@ that remain active at report time.
 ## Implementation note
 
 The v0.1 shape shipped first with the survival probabilities, confidence bounds,
-and Brier metrics typed in as literals — no estimator behind them. That is now
+and Brier metrics typed in as literals, no estimator behind them. That is now
 fixed. `interconnect_alpha/kaplan_meier.py` computes the product-limit estimator
 with right-censoring and a Greenwood confidence band; `interconnect_alpha/brier_backtest.py`
 computes the Brier backtest of the per-fuel COD forecast against the naive

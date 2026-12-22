@@ -1,4 +1,4 @@
-# First PR — interconnect-alpha
+# First PR: interconnect-alpha
 
 The literal first PR after the scaffold. Narrow scope: cohort
 ingest, the Kaplan-Meier estimator wrapper, and the survival
@@ -16,33 +16,33 @@ RPM ingest, and the fan chart arrive in later PRs.
 
 ## Files added
 
-- `pyproject.toml` — deps: `lifelines`, `polars`, `pyarrow`,
+- `pyproject.toml`: deps: `lifelines`, `polars`, `pyarrow`,
   `numpy`, `pandas`, `matplotlib`, `pydantic`, `jsonschema`,
   `pyyaml`, `jinja2`, `pytest`, `ruff`.
 - `src/ita/__init__.py`
 - `src/ita/survival/__init__.py`
-- `src/ita/survival/cohort_ingest.py` — reads the LBNL Queued Up
+- `src/ita/survival/cohort_ingest.py`: reads the LBNL Queued Up
   PJM 2018-2023 CSV export, normalizes column names, writes
   `data/pjm_queue_cohort_2018_2023.parquet`.
-- `src/ita/survival/kaplan_meier.py` — thin wrapper over
+- `src/ita/survival/kaplan_meier.py`: thin wrapper over
   `lifelines.KaplanMeierFitter`. Inputs a cohort parquet plus a list
   of project IDs; outputs a survival-distribution parquet with
   `project_id`, `as_of`, `days_to_event`, `survival_prob`,
   `confidence_low`, `confidence_high`.
 - `schemas/queue-cohort.schema.json`.
 - `schemas/survival-distribution.schema.json`.
-- `tests/fixtures/pjm_queue_cohort_small.csv` — thirty projects,
+- `tests/fixtures/pjm_queue_cohort_small.csv`: thirty projects,
   hand-curated, covering both energized and withdrawn outcomes.
-- `tests/test_cohort_ingest.py` — round-trips the fixture, asserts
+- `tests/test_cohort_ingest.py`: round-trips the fixture, asserts
   column types and row count.
-- `tests/test_kaplan_meier.py` — fits the estimator on the fixture,
+- `tests/test_kaplan_meier.py`: fits the estimator on the fixture,
   asserts survival probabilities sit in [0, 1], and that confidence
   bounds bracket the point estimate.
-- `tests/test_schemas_self.py` — validates each schema against
+- `tests/test_schemas_self.py`: validates each schema against
   JSON Schema 2020-12.
-- `scripts/validate_schemas.py` — walks `schemas/` plus any
+- `scripts/validate_schemas.py`: walks `schemas/` plus any
   `data/*.parquet` and exits 1 on mismatch.
-- `decisions/DEC-ITA-001-survival-estimator.md` — names KM as the
+- `decisions/DEC-ITA-001-survival-estimator.md`: names KM as the
   v0 estimator, the reasons, and the alternatives (Cox, AFT) held
   for a follow-up spec.
 
