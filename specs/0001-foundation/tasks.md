@@ -1,8 +1,8 @@
-# Tasks — 0001-foundation (interconnect-alpha)
+# Tasks: 0001-foundation (interconnect-alpha)
 
 Ordered for the first two to three PRs after this scaffold lands.
 
-## PR 1 — cohort ingest plus Kaplan-Meier
+## PR 1: cohort ingest plus Kaplan-Meier
 
 - [ ] Add `pyproject.toml` with `lifelines`, `polars`, `pyarrow`, `numpy`, `pandas`, `matplotlib`, `pydantic`, `jsonschema`, `pyyaml`, `jinja2`, `pytest`, `ruff`.
 - [ ] Add `schemas/queue-cohort.schema.json`.
@@ -14,7 +14,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `scripts/validate_schemas.py`.
 - [ ] Add `decisions/DEC-ITA-001-survival-estimator.md`.
 
-## PR 2 — Brier backtest plus RPM ingest
+## PR 2: Brier backtest plus RPM ingest
 
 - [ ] Add `src/ita/survival/brier_backtest.py`.
 - [ ] Add `eval/calibration_metrics.py`.
@@ -25,7 +25,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `tests/test_rpm_history_ingest.py`.
 - [ ] Add `decisions/DEC-ITA-002-scenario-set.md`.
 
-## PR 3 — fan chart plus first report
+## PR 3: fan chart plus first report
 
 - [ ] Add `src/ita/capacity/scenarios.py` plus `data/scenarios.yaml`.
 - [ ] Add `src/ita/capacity/fan_chart.py`.

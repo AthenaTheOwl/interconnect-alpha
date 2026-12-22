@@ -1,4 +1,4 @@
-# Acceptance — 0001-foundation (interconnect-alpha)
+# Acceptance: 0001-foundation (interconnect-alpha)
 
 v0 is done when the following commands all succeed on a clean clone.
 
@@ -49,7 +49,7 @@ uv run python scripts/traceability.py
 ## What v0 explicitly does not promise
 
 - Coverage of ISOs other than PJM.
-- A Cox or AFT survival estimator — KM only in v0.
+- A Cox or AFT survival estimator (KM only in v0).
 - An hourly capacity forecast.
 - A live dashboard.
 - A REST API.

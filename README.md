@@ -13,7 +13,7 @@ over the committed `data/` fixtures, as-of 2026-08-01, base-case.)
 ## What it does
 
 A queue position is not a power plant. Most projects that enter an interconnection
-queue never reach commercial operation — they stall on studies, lose their offtake,
+queue never reach commercial operation: they stall on studies, lose their offtake,
 or get priced out by network upgrade costs. The nameplate megawatts get counted in
 forecasts anyway, because counting a queue row is easy and modeling whether it
 survives is not.
@@ -125,12 +125,12 @@ branch `main`, main file `streamlit_app.py`.
 interconnect-alpha is the survival layer over the same project graph the energy
 repos share:
 
-- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) — the data floor:
+- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon): the data floor:
   scores how real an announced large-load project is. interconnect-alpha is meant to
   fold in as its analytics module once the survival math is validated standalone.
-- [ratepayer-exposure](https://github.com/AthenaTheOwl/ratepayer-exposure) — takes
+- [ratepayer-exposure](https://github.com/AthenaTheOwl/ratepayer-exposure): takes
   the capacity-price fan and turns it into one household's power bill.
-- [robust-siting-lab](https://github.com/AthenaTheOwl/robust-siting-lab) — uses the
+- [robust-siting-lab](https://github.com/AthenaTheOwl/robust-siting-lab): uses the
   survival distributions as an input to robust facility-location optimization.
 
 Reports land under `reports/` here while it ships standalone; they get folded into

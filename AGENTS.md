@@ -1,4 +1,4 @@
-# AGENTS.md — interconnect-alpha
+# AGENTS.md: interconnect-alpha
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in
 this repo. Conventions match the AthenaTheOwl portfolio so an agent

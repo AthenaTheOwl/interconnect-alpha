@@ -1,4 +1,4 @@
-# Requirements — 0001-foundation (interconnect-alpha)
+# Requirements: 0001-foundation (interconnect-alpha)
 
 Brand prefix: `ITA`.
 
