@@ -55,10 +55,10 @@ no supported estimate: PJM-ALPHA-001 (2697d in queue), PJM-ALPHA-002 (2201d in q
 for each, the fuel's Kaplan-Meier curve holds no COD in the 730-day window to condition on (past the cohort's last COD, or on a flat stretch), or only CODs that exhaust the risk set.
 
 illustrative capacity-price fan (RTO, $/MW-day, delivery start year):
-PJM Base Residual Auction outcomes checked through 2026-12-08 (UCAP).
+PJM Base Residual Auction outcomes checked through 2026-12-25 (UCAP).
   2027: p10 $190  p50 $244  p90 $315  | PJM cleared $333.44 (2025-12-17)
   2028: p10 $205  p50 $268  p90 $346  | PJM cleared $325.00 (2026-07-14)
-  2029: p10 $210  p50 $274  p90 $358  | no published result in snapshot
+  2029: p10 $210  p50 $274  p90 $358  | PJM cleared $337.83 (2026-12-22)
   2030: p10 $198  p50 $260  p90 $340  | no published result in snapshot
 
 calibration (in-sample): 730-day Brier 0.141 beats naive 0.239 (-0.098) for the per-fuel curve from queue entry; forecasts are better than a base-rate guess.
@@ -90,8 +90,10 @@ To check the artifacts are well-formed: `python -m interconnect_alpha validate`.
 PJM cleared the 2027/28 delivery year at $333.44 per MW-day of unforced capacity,
 above the scenario's $315 upper band. The next auction cleared at $325 for
 2028/29, inside its $205–346 band. Both results were public before the August
-scenario date. This comparison checks what price to use for a cleared year.
-It cannot test forecasting skill. [2027/28 auction](https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/) · [2028/29 auction](https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/)
+scenario date. The 2029/30 auction came after it, on December 22, and cleared at
+$337.83, inside the $210–358 band and well above the $274 median. That price was
+the auction's cap. One capped result says little about forecasting skill, so use
+the table to replace a scenario price with the cleared one. [2027/28 auction](https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/) · [2028/29 auction](https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/) · [2029/30 auction report, Table 2](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf#page=9)
 
 PJM's Expedited Interconnection Track had accepted four projects by November 10.
 The fourth, Little Blue (500 MW), came on November 10 and the first three in
